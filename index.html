@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMCT Nexus v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--panel:#0d1117;--surface:#111827;--surface2:#1a2332;
+  --border:#1e2d42;--accent:#6366f1;--accent2:#818cf8;--accentg:rgba(99,102,241,0.15);
+  --blue:#3b82f6;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--orange:#f97316;--purple:#a78bfa;
+  --text:#e2e8f0;--text2:#94a3b8;--muted:#4b5563;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;width:100%;overflow:hidden;}
+body{background:var(--bg);font-family:'Outfit',sans-serif;color:var(--text);}
+
+/* ── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+.loader-icon{width:72px;height:72px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 40px rgba(99,102,241,0.5);animation:loaderPulse 1.5s ease-in-out infinite;}
+@keyframes loaderPulse{0%,100%{transform:scale(1);box-shadow:0 0 40px rgba(99,102,241,0.5);}50%{transform:scale(1.08);box-shadow:0 0 60px rgba(99,102,241,0.8);}}
+.loader-name{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,#e2e8f0,#6366f1 60%,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeInUp .6s ease .2s both;}
+.loader-sub{font-size:.72rem;color:var(--text2);font-family:'DM Mono',monospace;letter-spacing:.1em;animation:fadeInUp .6s ease .4s both;}
+.loader-bar-wrap{width:200px;height:3px;background:var(--border);border-radius:3px;overflow:hidden;animation:fadeInUp .6s ease .5s both;}
+.loader-bar{height:100%;background:linear-gradient(90deg,#6366f1,#818cf8);border-radius:3px;animation:loadBar 1.8s ease forwards;}
+@keyframes loadBar{0%{width:0%;}60%{width:80%;}100%{width:100%;}}
+.loader-dots{display:flex;gap:6px;animation:fadeInUp .6s ease .6s both;}
+.ld{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:ldot 1.2s infinite;}
+.ld:nth-child(2){animation-delay:.2s}.ld:nth-child(3){animation-delay:.4s}
+@keyframes ldot{0%,60%,100%{transform:scale(1);background:var(--muted);}30%{transform:scale(1.4);background:var(--accent);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#loader.hide{animation:loaderFade .5s ease forwards;}
+@keyframes loaderFade{to{opacity:0;pointer-events:none;}}
+
+/* ── SCREENS ── */
+.screen{display:none;position:fixed;inset:0;}
+.screen.active{display:flex;}
+#screen-login{background:var(--bg);background-image:radial-gradient(ellipse at 20% 30%,rgba(99,102,241,0.08),transparent 55%),radial-gradient(ellipse at 80% 70%,rgba(129,140,248,0.06),transparent 55%);align-items:center;justify-content:center;}
+.login-wrap{width:100%;max-width:430px;padding:20px;animation:fadeInUp .5s ease both;}
+.login-logo{text-align:center;margin-bottom:28px;}
+.l-icon{width:58px;height:58px;background:linear-gradient(135deg,#6366f1,#818cf8);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 12px;box-shadow:0 0 30px rgba(99,102,241,0.4);}
+.login-logo h1{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,#e2e8f0,#6366f1 60%,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.login-logo p{font-size:.72rem;color:var(--text2);margin-top:4px;font-family:'DM Mono',monospace;}
+.login-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:26px;}
+.auth-tabs{display:flex;background:var(--surface);border-radius:10px;padding:4px;margin-bottom:22px;gap:3px;}
+.auth-tab{flex:1;padding:8px 4px;text-align:center;border-radius:7px;cursor:pointer;font-size:.78rem;font-weight:500;color:var(--text2);transition:all .2s;}
+.auth-tab.active{background:var(--accent);color:#fff;box-shadow:0 0 14px rgba(99,102,241,0.3);}
+.form-group{margin-bottom:14px;}
+.form-label{font-size:.65rem;color:var(--text2);font-family:'DM Mono',monospace;letter-spacing:.06em;margin-bottom:5px;display:block;}
+.form-input,.form-select{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 13px;color:var(--text);font-size:.86rem;font-family:'Outfit',sans-serif;outline:none;transition:border-color .18s,box-shadow .18s;}
+.form-input:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,0.12);}
+.form-input::placeholder{color:var(--muted);}
+.form-select option{background:var(--surface);}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.pwd-wrap{position:relative;}
+.pwd-wrap .form-input{padding-right:40px;}
+.pwd-toggle{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;}
+.pwd-strength{height:3px;border-radius:3px;margin-top:5px;background:var(--border);overflow:hidden;}
+.pwd-bar{height:100%;border-radius:3px;width:0%;transition:width .3s,background .3s;}
+.pwd-hint{font-size:.6rem;color:var(--muted);font-family:'DM Mono',monospace;margin-top:3px;}
+.login-btn{width:100%;padding:11px;border:none;border-radius:10px;color:#fff;font-size:.9rem;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .22s;margin-top:2px;}
+.login-btn.student{background:linear-gradient(135deg,#6366f1,#818cf8);box-shadow:0 0 20px rgba(99,102,241,0.3);}
+.login-btn.student:hover{transform:translateY(-1px);box-shadow:0 0 28px rgba(99,102,241,0.5);}
+.login-btn.signup{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 0 20px rgba(34,197,94,0.3);}
+.login-btn.admin-btn{background:linear-gradient(135deg,#f97316,#fb923c);box-shadow:0 0 20px rgba(249,115,22,0.3);}
+.auth-switch{text-align:center;margin-top:12px;font-size:.74rem;color:var(--muted);}
+.auth-switch a{color:var(--accent2);cursor:pointer;font-weight:500;}
+.msg-box{border-radius:8px;padding:9px 13px;font-size:.78rem;margin-bottom:12px;display:none;}
+.msg-box.error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--red);}
+.msg-box.success{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:var(--green);}
+.dept-search-wrap{position:relative;}
+.dept-search-input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 13px 10px 36px;color:var(--text);font-size:.86rem;font-family:'Outfit',sans-serif;outline:none;transition:border-color .18s;}
+.dept-search-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,0.12);}
+.dept-search-input::placeholder{color:var(--muted);}
+.dept-search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;}
+.dept-dd{position:absolute;top:calc(100% + 5px);left:0;right:0;background:var(--panel);border:1px solid var(--border);border-radius:12px;z-index:100;display:none;max-height:190px;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.5);}
+.dept-dd.open{display:block;}
+.dept-dd::-webkit-scrollbar{width:3px;}
+.dept-dd::-webkit-scrollbar-thumb{background:var(--border);}
+.dept-opt{display:flex;align-items:center;gap:9px;padding:9px 13px;cursor:pointer;transition:background .12s;font-size:.82rem;}
+.dept-opt:hover,.dept-opt.hl{background:var(--surface);}
+.dept-opt.sel{background:var(--accentg);}
+.do-code{font-family:'DM Mono',monospace;font-size:.67rem;color:var(--accent2);min-width:72px;font-weight:600;}
+.do-name{color:var(--text2);font-size:.78rem;flex:1;}
+.do-check{color:var(--accent);font-size:11px;opacity:0;}
+.dept-opt.sel .do-check{opacity:1;}
+.dept-no-results{padding:14px;text-align:center;font-size:.76rem;color:var(--muted);font-family:'DM Mono',monospace;}
+.dept-pill{display:none;align-items:center;gap:6px;padding:6px 11px;background:var(--accentg);border:1px solid rgba(99,102,241,0.25);border-radius:8px;font-size:.78rem;margin-top:6px;}
+.dept-pill.show{display:flex;}
+.dp-code{font-family:'DM Mono',monospace;font-weight:600;color:var(--accent2);}
+.dp-name{color:var(--text2);flex:1;font-size:.76rem;}
+.dp-clear{background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;padding:0;}
+.photo-row{display:flex;align-items:center;gap:10px;}
+.photo-preview{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text2);overflow:hidden;background-size:cover;background-position:center;}
+.photo-actions{flex:1;display:flex;gap:8px;align-items:center;}
+.photo-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 8px;color:var(--text2);font-size:.72rem;font-family:'Outfit',sans-serif;}
+.photo-clear{background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:6px 8px;cursor:pointer;font-size:.72rem;}
+.photo-clear:hover{color:var(--red);border-color:var(--red);}
+
+/* ── CHAT SCREEN ── */
+#screen-chat{flex-direction:row;}
+.chat-sidebar{width:220px;min-width:220px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100%;}
+.cs-brand{padding:16px 14px 12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.cs-brand-top{display:flex;align-items:center;gap:8px;}
+.cs-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#818cf8);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.cs-name{font-family:'Syne',sans-serif;font-weight:800;font-size:.92rem;}
+.cs-name span{color:var(--accent2);}
+.dept-badge{margin-top:7px;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:.62rem;font-family:'DM Mono',monospace;font-weight:500;}
+.cs-nav{padding:10px 8px;flex:1;overflow-y:auto;}
+.cs-sec{font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace;padding:0 8px;margin:10px 0 4px;}
+.cs-item{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:.78rem;color:var(--text2);transition:all .15s;margin-bottom:1px;}
+.cs-item:hover{background:var(--surface);color:var(--text);}
+.cs-item.active{background:var(--accentg);color:var(--accent2);border:1px solid rgba(99,102,241,0.2);}
+.cs-foot{padding:9px;border-top:1px solid var(--border);flex-shrink:0;}
+.user-pill{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;background:var(--surface);cursor:pointer;transition:background .15s;}
+.user-pill:hover{background:var(--surface2);}
+.u-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;}
+.u-name{font-size:.74rem;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.u-role{font-size:.58rem;color:var(--muted);font-family:'DM Mono',monospace;}
+.logout-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;transition:color .15s;flex-shrink:0;}
+.logout-btn:hover{color:var(--red);}
+.chat-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.chat-topbar{padding:11px 18px;border-bottom:1px solid var(--border);background:var(--panel);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ct-left{display:flex;align-items:center;gap:9px;}
+.bot-av{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#818cf8);display:flex;align-items:center;justify-content:center;font-size:15px;position:relative;box-shadow:0 0 14px rgba(99,102,241,0.3);flex-shrink:0;}
+.online-dot{position:absolute;bottom:-2px;right:-2px;width:8px;height:8px;border-radius:50%;background:var(--green);border:2px solid var(--panel);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4);}50%{box-shadow:0 0 0 4px rgba(34,197,94,0);}}
+.bot-title{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;}
+.bot-sub{font-size:.62rem;color:var(--green);font-family:'DM Mono',monospace;}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.topbar-logout{padding:5px 12px;border-radius:7px;background:var(--surface);border:1px solid var(--border);color:var(--text2);cursor:pointer;font-size:.72rem;font-family:'Outfit',sans-serif;transition:all .15s;}
+.topbar-logout:hover{border-color:var(--red);color:var(--red);}
+
+/* ── NOTIFICATION BELL ── */
+.notif-btn{position:relative;width:32px;height:32px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s;}
+.notif-btn:hover{border-color:var(--accent);color:var(--accent2);}
+.notif-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--red);color:#fff;font-size:.5rem;font-family:'DM Mono',monospace;display:flex;align-items:center;justify-content:center;border:2px solid var(--panel);animation:notifPop .3s ease;}
+@keyframes notifPop{from{transform:scale(0);}to{transform:scale(1);}}
+.notif-badge.hidden{display:none;}
+.notif-panel{position:absolute;top:calc(100% + 8px);right:0;width:300px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:200;display:none;overflow:hidden;}
+.notif-panel.open{display:block;animation:fadeInUp .2s ease;}
+.np-head{padding:11px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.np-title{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;}
+.np-clear{font-size:.62rem;color:var(--accent2);cursor:pointer;font-family:'DM Mono',monospace;}
+.np-list{max-height:260px;overflow-y:auto;}
+.np-item{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;gap:9px;align-items:flex-start;transition:background .12s;cursor:pointer;}
+.np-item:hover{background:var(--surface);}
+.np-item:last-child{border-bottom:none;}
+.np-item.unread{background:rgba(99,102,241,0.04);}
+.np-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px;}
+.np-text{font-size:.75rem;flex:1;line-height:1.4;}
+.np-time{font-size:.6rem;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px;}
+.np-empty{padding:20px;text-align:center;font-size:.76rem;color:var(--muted);font-family:'DM Mono',monospace;}
+.notif-wrap{position:relative;}
+
+/* ── AI BADGE ── */
+.ai-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(129,140,248,0.1));border:1px solid rgba(99,102,241,0.3);font-size:.56rem;font-family:'DM Mono',monospace;color:var(--accent2);margin-left:6px;}
+.ai-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:pulse 1.5s infinite;}
+
+/* ── CHIPS ── */
+.chips-bar{padding:7px 18px;display:flex;gap:5px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--border);flex-shrink:0;}
+.chip{padding:4px 11px;border-radius:20px;border:1px solid var(--border);background:var(--surface);font-size:.68rem;color:var(--text2);cursor:pointer;transition:all .15s;font-family:'DM Mono',monospace;}
+.chip:hover{border-color:var(--accent);color:var(--accent2);background:var(--accentg);}
+.chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;}
+.chat-body::-webkit-scrollbar{width:3px;}
+.chat-body::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+.welcome{text-align:center;padding:20px 12px 6px;}
+.welcome h1{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:linear-gradient(135deg,#e2e8f0,#6366f1 55%,#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.welcome p{font-size:.78rem;color:var(--text2);margin-top:4px;}
+.sugg-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px;max-width:440px;margin-inline:auto;}
+.sugg-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .18s;text-align:left;}
+.sugg-card:hover{border-color:var(--accent);background:var(--accentg);transform:translateY(-2px);}
+.sc-icon{font-size:15px;margin-bottom:3px;}
+.sc-title{font-size:.74rem;font-weight:600;font-family:'Syne',sans-serif;}
+.sc-sub{font-size:.62rem;color:var(--text2);margin-top:1px;}
+.msg-row{display:flex;gap:8px;align-items:flex-end;animation:fadeInUp .25s ease;}
+.msg-row.user{flex-direction:row-reverse;}
+.m-av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.m-av.bot{background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff;}
+.m-av.usr{color:#fff;font-weight:700;}
+.bubble{max-width:420px;padding:9px 13px;border-radius:13px;font-size:.8rem;line-height:1.6;}
+.bubble.bot{background:#121a2b;border:1px solid var(--border);border-bottom-left-radius:3px;}
+.bubble.usr{background:#1a1f3a;border:1px solid rgba(99,102,241,0.3);border-bottom-right-radius:3px;color:#c7d2fe;}
+.blabel{font-size:.58rem;color:var(--muted);font-family:'DM Mono',monospace;margin-bottom:3px;display:flex;align-items:center;gap:4px;}
+.info-card{background:var(--surface);border:1px solid var(--border);border-radius:9px;margin-top:7px;overflow:hidden;}
+.ic-head{padding:5px 11px;background:rgba(99,102,241,0.1);border-bottom:1px solid var(--border);font-size:.62rem;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:.04em;}
+.ic-row{display:flex;align-items:center;gap:9px;padding:7px 11px;border-bottom:1px solid var(--border);font-size:.75rem;}
+.ic-row:last-child{border-bottom:none;}
+.ic-t{font-family:'DM Mono',monospace;font-size:.65rem;color:var(--yellow);min-width:58px;flex-shrink:0;}
+.ic-m{flex:1;font-weight:500;}
+.ic-s{font-size:.62rem;color:var(--text2);}
+.ibadge{padding:2px 7px;border-radius:20px;font-size:.58rem;font-family:'DM Mono',monospace;margin-left:auto;white-space:nowrap;}
+.ibadge.lec{background:rgba(59,130,246,0.1);color:var(--blue);border:1px solid rgba(59,130,246,0.2);}
+.ibadge.lab{background:rgba(34,197,94,0.1);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.ibadge.exam{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+.typing-bub{display:flex;align-items:center;gap:4px;padding:9px 13px;background:#121a2b;border:1px solid var(--border);border-radius:13px;border-bottom-left-radius:3px;width:fit-content;}
+.td{width:5px;height:5px;border-radius:50%;background:var(--muted);animation:tb 1.2s infinite;}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.chat-input-area{padding:9px 18px 13px;background:var(--panel);border-top:1px solid var(--border);flex-shrink:0;}
+.input-wrap{display:flex;align-items:flex-end;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:7px 9px;transition:border-color .18s;}
+.input-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,0.1);}
+#chat-input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:.8rem;font-family:'Outfit',sans-serif;resize:none;max-height:86px;line-height:1.5;padding:2px 0;}
+#chat-input::placeholder{color:var(--muted);}
+.send-btn{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#6366f1,#818cf8);border:none;cursor:pointer;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;}
+.send-btn:hover{transform:scale(1.08);}
+.send-btn.loading{animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ── PROFILE MODAL ── */
+.profile-modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:300;display:none;align-items:center;justify-content:center;}
+.profile-modal-ov.open{display:flex;}
+.profile-modal{background:var(--panel);border:1px solid var(--border);border-radius:18px;width:380px;max-width:94vw;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:fadeInUp .25s ease;}
+.pm-header{padding:20px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(129,140,248,0.08));border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;}
+.pm-close{position:absolute;top:12px;right:12px;width:25px;height:25px;border-radius:7px;background:var(--surface);border:1px solid var(--border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.pm-av{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;border:3px solid rgba(99,102,241,0.4);box-shadow:0 0 20px rgba(99,102,241,0.3);}
+.pm-photo-actions{display:flex;gap:7px;}
+.pm-photo-btn{padding:5px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border);color:var(--text2);font-size:.66rem;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s;}
+.pm-photo-btn:hover{border-color:var(--accent);color:var(--accent2);}
+.pm-photo-btn.remove:hover{border-color:var(--red);color:var(--red);}
+.pm-name{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;}
+.pm-roll{font-size:.65rem;color:var(--text2);font-family:'DM Mono',monospace;}
+.pm-dept-tag{padding:3px 12px;border-radius:20px;font-size:.62rem;font-family:'DM Mono',monospace;font-weight:600;}
+.pm-body{padding:16px;}
+.pm-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--surface);border:1px solid var(--border);border-radius:9px;margin-bottom:8px;}
+.pm-icon{font-size:15px;flex-shrink:0;}
+.pm-label{font-size:.6rem;color:var(--muted);font-family:'DM Mono',monospace;}
+.pm-val{font-size:.8rem;font-weight:500;}
+.pm-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:4px;}
+.pm-stat{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px;text-align:center;}
+.pm-stat-val{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--accent2);}
+.pm-stat-label{font-size:.58rem;color:var(--muted);font-family:'DM Mono',monospace;margin-top:2px;}
+
+/* ── ADMIN SCREEN ── */
+#screen-admin{flex-direction:row;}
+.admin-sidebar{width:228px;min-width:228px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100%;}
+.as-brand{padding:16px 14px 12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.as-brand-row{display:flex;align-items:center;gap:8px;}
+.as-icon{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#f97316,#fb923c);display:flex;align-items:center;justify-content:center;font-size:14px;}
+.as-title{font-family:'Syne',sans-serif;font-weight:800;font-size:.92rem;}
+.as-title span{color:#fb923c;}
+.as-dept-tag{margin-top:6px;padding:3px 9px;border-radius:20px;font-size:.6rem;font-family:'DM Mono',monospace;display:inline-block;}
+.as-nav{padding:10px 8px;flex:1;overflow-y:auto;}
+.as-sec{font-size:.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-family:'DM Mono',monospace;padding:0 8px;margin:10px 0 4px;}
+.as-item{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:8px;cursor:pointer;font-size:.78rem;color:var(--text2);transition:all .15s;margin-bottom:2px;}
+.as-item:hover{background:var(--surface);color:var(--text);}
+.as-item.active{background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.18);}
+.as-count{margin-left:auto;background:#f97316;color:#fff;font-size:.54rem;font-family:'DM Mono',monospace;padding:1px 6px;border-radius:20px;}
+.as-foot{padding:9px;border-top:1px solid var(--border);flex-shrink:0;}
+.as-user{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;background:var(--surface);}
+.admin-main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0;}
+.admin-topbar{padding:12px 22px;border-bottom:1px solid var(--border);background:var(--panel);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.at-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;}
+.at-sub{font-size:.67rem;color:var(--text2);font-family:'DM Mono',monospace;margin-top:2px;}
+.at-right{display:flex;gap:7px;align-items:center;}
+.at-btn{padding:6px 13px;border-radius:8px;font-size:.74rem;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s;border:none;}
+.at-btn.outline{background:var(--surface);border:1px solid var(--border);color:var(--text2);}
+.at-btn.outline:hover{border-color:#f97316;color:#fb923c;}
+.at-btn.primary{background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;}
+.ds-select{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:5px 9px;color:var(--text);font-size:.74rem;font-family:'Outfit',sans-serif;outline:none;cursor:pointer;}
+.ds-label{font-family:'DM Mono',monospace;font-size:.6rem;color:var(--muted);}
+.admin-content{flex:1;overflow-y:auto;padding:20px;}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:13px 15px;position:relative;overflow:hidden;}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat.s1::before{background:linear-gradient(90deg,#6366f1,#818cf8);}
+.stat.s2::before{background:linear-gradient(90deg,#f97316,#fb923c);}
+.stat.s3::before{background:linear-gradient(90deg,#22c55e,#4ade80);}
+.stat.s4::before{background:linear-gradient(90deg,#a78bfa,#c4b5fd);}
+.slabel{font-size:.6rem;color:var(--text2);font-family:'DM Mono',monospace;margin-bottom:5px;}
+.sval{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;}
+.stat.s1 .sval{color:var(--accent2);}.stat.s2 .sval{color:#fb923c;}.stat.s3 .sval{color:var(--green);}.stat.s4 .sval{color:var(--purple);}
+.ssub{font-size:.6rem;color:var(--muted);margin-top:3px;font-family:'DM Mono',monospace;}
+.panels-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.ap{background:var(--panel);border:1px solid var(--border);border-radius:11px;overflow:hidden;display:flex;flex-direction:column;}
+.ap.full{grid-column:1/-1;}
+.ap-head{padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ap-title{font-family:'Syne',sans-serif;font-size:.82rem;font-weight:700;}
+.ap-body{overflow-y:auto;max-height:260px;}
+.dr{display:flex;align-items:center;gap:9px;padding:8px 15px;border-bottom:1px solid var(--border);font-size:.77rem;transition:background .12s;}
+.dr:last-child{border-bottom:none;}
+.dr:hover{background:rgba(255,255,255,.015);}
+.dr-t{font-family:'DM Mono',monospace;font-size:.66rem;color:var(--yellow);min-width:58px;flex-shrink:0;}
+.dr-m{flex:1;font-weight:500;}
+.dr-s{font-size:.62rem;color:var(--text2);margin-top:1px;}
+.abadge{padding:2px 7px;border-radius:20px;font-size:.58rem;font-family:'DM Mono',monospace;}
+.abadge.lec{background:rgba(59,130,246,0.1);color:var(--blue);border:1px solid rgba(59,130,246,0.2);}
+.abadge.lab{background:rgba(34,197,94,0.1);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.abadge.exam{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+.row-acts{display:flex;gap:3px;opacity:0;transition:opacity .12s;}
+.dr:hover .row-acts{opacity:1;}
+.ra{width:22px;height:22px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .12s;}
+.ra.e:hover{border-color:var(--blue);color:var(--blue);}.ra.d:hover{border-color:var(--red);color:var(--red);}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:13px 15px;}
+.fg{display:flex;flex-direction:column;gap:3px;}
+.fg.span2{grid-column:1/-1;}
+.flabel{font-size:.61rem;color:var(--text2);font-family:'DM Mono',monospace;}
+.finput,.fselect{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font-size:.78rem;font-family:'Outfit',sans-serif;outline:none;transition:border-color .15s;width:100%;}
+.finput:focus,.fselect:focus{border-color:#f97316;}
+.finput::placeholder{color:var(--muted);}
+.fselect option{background:var(--surface);}
+.form-footer{padding:9px 15px;border-top:1px solid var(--border);display:flex;gap:6px;justify-content:flex-end;}
+.fbtn{padding:6px 14px;border-radius:8px;font-size:.74rem;cursor:pointer;font-family:'Outfit',sans-serif;border:none;transition:all .15s;}
+.fbtn.cancel{background:var(--surface);color:var(--text2);border:1px solid var(--border);}
+.fbtn.save{background:linear-gradient(135deg,#f97316,#fb923c);color:#fff;}
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--panel);border:1px solid var(--border);border-radius:14px;width:450px;max-width:94vw;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+.modal-head{padding:13px 17px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.modal-head h3{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;}
+.mclose{width:25px;height:25px;border-radius:7px;background:var(--surface);border:1px solid var(--border);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 15px;font-size:.78rem;display:flex;align-items:center;gap:8px;z-index:400;transform:translateY(14px);opacity:0;transition:all .22s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* AI streaming cursor */
+.cursor{display:inline-block;width:2px;height:12px;background:var(--accent2);margin-left:2px;animation:blink .7s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED LOADER -->
+<div id="loader">
+  <div class="loader-icon">🎓</div>
+  <div class="loader-name">KMCT Nexus</div>
+  <div class="loader-sub">KMCT COLLEGE OF ENGINEERING · KOZHIKODE</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-dots"><div class="ld"></div><div class="ld"></div><div class="ld"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div class="screen" id="screen-login">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="l-icon">🎓</div>
+      <h1>KMCT Nexus</h1>
+      <p>KMCT COLLEGE OF ENGINEERING · KOZHIKODE</p>
+    </div>
+    <div class="login-card">
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login">🔑 Login</div>
+        <div class="auth-tab" id="tab-signup">✨ Sign Up</div>
+        <div class="auth-tab" id="tab-admin">🛡 Admin</div>
+      </div>
+      <div id="msg-error" class="msg-box error"></div>
+      <div id="msg-success" class="msg-box success"></div>
+      <div id="form-login">
+        <div class="form-group"><label class="form-label">KTU ROLL NUMBER</label><input class="form-input" id="l-roll" placeholder="e.g. KTE22CS001"></div>
+        <div class="form-group"><label class="form-label">PASSWORD</label><div class="pwd-wrap"><input class="form-input" id="l-pass" placeholder="••••••••" type="password"><button class="pwd-toggle" id="tog-lpass">👁</button></div></div>
+        <button class="login-btn student" id="btn-login">Login to KMCT Nexus →</button>
+        <div class="auth-switch">New student? <a id="go-signup">Create an account</a></div>
+      </div>
+      <div id="form-signup" style="display:none">
+        <div class="form-row-2">
+          <div class="form-group" style="margin-bottom:0"><label class="form-label">FIRST NAME</label><input class="form-input" id="su-fname" placeholder="First name"></div>
+          <div class="form-group" style="margin-bottom:0"><label class="form-label">LAST NAME</label><input class="form-input" id="su-lname" placeholder="Last name"></div>
+        </div>
+        <div class="form-group"><label class="form-label">KTU ROLL NUMBER</label><input class="form-input" id="su-roll" placeholder="e.g. KTE22CS001"></div>
+        <div class="form-group"><label class="form-label">COLLEGE EMAIL</label><input class="form-input" id="su-email" placeholder="name@kmctcoe.ac.in" type="email"></div>
+        <div class="form-group">
+          <label class="form-label">PROFILE PICTURE (OPTIONAL)</label>
+          <div class="photo-row">
+            <div class="photo-preview" id="su-photo-preview">👤</div>
+            <div class="photo-actions">
+              <input class="photo-input" id="su-photo" type="file" accept="image/*">
+              <button class="photo-clear" id="su-photo-clear" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">DEPARTMENT</label>
+          <div class="dept-search-wrap">
+            <span class="dept-search-icon">🔍</span>
+            <input class="dept-search-input" id="dept-search" placeholder="Search department..." autocomplete="off">
+            <div class="dept-dd" id="dept-dd"></div>
+          </div>
+          <div class="dept-pill" id="dept-pill"><span class="dp-code" id="pill-code"></span><span class="dp-name" id="pill-name"></span><button class="dp-clear" id="btn-clear-dept">✕</button></div>
+        </div>
+        <div class="form-group"><label class="form-label">SEMESTER</label>
+          <select class="form-select" id="su-sem"><option value="">Select Semester</option><option>S1</option><option>S2</option><option>S3</option><option>S4</option><option>S5</option><option>S6</option><option>S7</option><option>S8</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">CREATE PASSWORD</label><div class="pwd-wrap"><input class="form-input" id="su-pass" placeholder="Min. 8 characters" type="password"><button class="pwd-toggle" id="tog-supass">👁</button></div><div class="pwd-strength"><div class="pwd-bar" id="pwd-bar"></div></div><div class="pwd-hint" id="pwd-hint">Enter a password</div></div>
+        <div class="form-group"><label class="form-label">CONFIRM PASSWORD</label><div class="pwd-wrap"><input class="form-input" id="su-pass2" placeholder="Re-enter password" type="password"><button class="pwd-toggle" id="tog-supass2">👁</button></div></div>
+        <button class="login-btn signup" id="btn-signup">Create Account →</button>
+        <div class="auth-switch">Already registered? <a id="go-login">Login here</a></div>
+      </div>
+      <div id="form-admin" style="display:none">
+        <div class="form-group"><label class="form-label">ADMIN EMAIL</label><input class="form-input" id="a-email" placeholder="admin@kmctcoe.ac.in" type="email"></div>
+        <div class="form-group"><label class="form-label">PASSWORD</label><div class="pwd-wrap"><input class="form-input" id="a-pass" placeholder="••••••••" type="password"><button class="pwd-toggle" id="tog-apass">👁</button></div></div>
+        <div class="form-group"><label class="form-label">DEPARTMENT ACCESS</label>
+          <select class="form-select" id="a-dept">
+            <option value="ALL">All Departments (Super Admin)</option>
+            <option value="CSE">CSE</option><option value="IT">IT</option><option value="ECE">ECE</option><option value="EEE">EEE</option><option value="ME">ME</option><option value="CE">CE</option><option value="AU">AU</option><option value="ASH">ASH</option><option value="MBA">MBA</option><option value="MCA">MCA</option>
+          </select>
+        </div>
+        <button class="login-btn admin-btn" id="btn-admin-login">Access Admin Panel →</button>
+        <div class="auth-switch" style="font-size:.67rem;">Demo: <b style="color:var(--accent2)">admin@kmctcoe.ac.in</b> / <b style="color:var(--accent2)">admin123</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT -->
+<div class="screen" id="screen-chat">
+  <aside class="chat-sidebar">
+    <div class="cs-brand">
+      <div class="cs-brand-top"><div class="cs-icon">🎓</div><div class="cs-name">KMCT<span>Nexus</span></div></div>
+      <div class="dept-badge" id="chat-dept-badge">💻 CSE</div>
+    </div>
+    <nav class="cs-nav">
+      <div class="cs-sec">Ask About</div>
+      <div class="cs-item active" data-chip="timetable"><span>📅</span> Timetable</div>
+      <div class="cs-item" data-chip="exams"><span>📝</span> Exam Dates</div>
+      <div class="cs-item" data-chip="syllabus"><span>📚</span> Syllabus</div>
+      <div class="cs-item" data-chip="notes"><span>📄</span> Notes</div>
+      <div class="cs-item" data-chip="contact"><span>📞</span> Contact</div>
+      <div class="cs-item" data-chip="announcements"><span>📢</span> Notices</div>
+    </nav>
+    <div class="cs-foot">
+      <div class="user-pill" id="btn-open-profile">
+        <div class="u-av" id="chat-user-av">S</div>
+        <div style="flex:1;min-width:0"><div class="u-name" id="chat-user-name">Student</div><div class="u-role" id="chat-user-roll">—</div></div>
+        <button class="logout-btn" id="btn-chat-logout">⏏</button>
+      </div>
+    </div>
+  </aside>
+  <div class="chat-main">
+    <div class="chat-topbar">
+      <div class="ct-left">
+        <div class="bot-av">🤖<div class="online-dot"></div></div>
+        <div>
+          <div class="bot-title">KMCT Nexus <span class="ai-badge"><span class="ai-dot"></span>AI</span></div>
+          <div class="bot-sub" id="chat-dept-label">● CSE Department</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="notif-wrap">
+          <button class="notif-btn" id="btn-notif">🔔<span class="notif-badge" id="notif-badge">3</span></button>
+          <div class="notif-panel" id="notif-panel">
+            <div class="np-head"><span class="np-title">🔔 Notifications</span><span class="np-clear" id="btn-clear-notif">Clear all</span></div>
+            <div class="np-list" id="np-list"></div>
+          </div>
+        </div>
+        <button class="topbar-logout" id="btn-topbar-logout">⏏ Logout</button>
+      </div>
+    </div>
+    <div class="chips-bar">
+      <div class="chip" data-chip="timetable">📅 Timetable</div>
+      <div class="chip" data-chip="exams">📝 Exams</div>
+      <div class="chip" data-chip="syllabus">📚 Syllabus</div>
+      <div class="chip" data-chip="notes">📄 Notes</div>
+      <div class="chip" data-chip="contact">📞 Contact</div>
+      <div class="chip" data-chip="announcements">📢 Notices</div>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-input-area">
+      <div class="input-wrap">
+        <textarea id="chat-input" rows="1" placeholder="Ask anything — powered by Claude AI…"></textarea>
+        <button class="send-btn" id="btn-send">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="screen" id="screen-admin">
+  <aside class="admin-sidebar">
+    <div class="as-brand">
+      <div class="as-brand-row"><div class="as-icon">🛡</div><div><div class="as-title">KMCT<span>Nexus</span></div><div style="font-size:.56rem;color:var(--muted);font-family:'DM Mono',monospace;">ADMIN PANEL</div></div></div>
+      <div class="as-dept-tag" id="admin-dept-tag" style="background:rgba(249,115,22,0.1);color:#fb923c;border:1px solid rgba(249,115,22,0.2);">All Departments</div>
+    </div>
+    <nav class="as-nav">
+      <div class="as-sec">Overview</div>
+      <div class="as-item active" data-page="dashboard"><span>📊</span> Dashboard</div>
+      <div class="as-sec">Content</div>
+      <div class="as-item" data-page="timetable"><span>📅</span> Timetable <span class="as-count" id="an-tt">0</span></div>
+      <div class="as-item" data-page="exams"><span>📝</span> Exams <span class="as-count" id="an-ex">0</span></div>
+      <div class="as-item" data-page="syllabus"><span>📚</span> Syllabus <span class="as-count" id="an-sy">0</span></div>
+      <div class="as-item" data-page="notes"><span>📄</span> Notes <span class="as-count" id="an-no">0</span></div>
+      <div class="as-item" data-page="contact"><span>📞</span> Contacts <span class="as-count" id="an-co">0</span></div>
+      <div class="as-item" data-page="announce"><span>📢</span> Notices <span class="as-count" id="an-an">0</span></div>
+    </nav>
+    <div class="as-foot">
+      <div class="as-user">
+        <div class="u-av" style="background:linear-gradient(135deg,#f97316,#fb923c);">A</div>
+        <div style="flex:1;min-width:0"><div class="u-name" id="admin-uname">Admin</div><div class="u-role" id="admin-uemail">—</div></div>
+        <button class="logout-btn" id="btn-admin-logout">⏏</button>
+      </div>
+    </div>
+  </aside>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div><div class="at-title" id="admin-page-title">Dashboard</div><div class="at-sub" id="admin-page-sub">KMCT College of Engineering</div></div>
+      <div class="at-right">
+        <span class="ds-label">DEPT:</span>
+        <select class="ds-select" id="admin-dept-filter">
+          <option value="CSE">CSE</option><option value="IT">IT</option><option value="ECE">ECE</option><option value="EEE">EEE</option><option value="ME">ME</option><option value="CE">CE</option><option value="AU">AU</option><option value="ASH">ASH</option><option value="MBA">MBA</option><option value="MCA">MCA</option>
+        </select>
+        <button class="at-btn outline" id="btn-admin-topbar-logout">⏏ Logout</button>
+        <button class="at-btn primary" id="btn-add-new">＋ Add Entry</button>
+      </div>
+    </div>
+    <div class="admin-content" id="admin-content"></div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="profile-modal-ov" id="profile-modal-ov">
+  <div class="profile-modal">
+    <div class="pm-header">
+      <button class="pm-close" id="btn-pm-close">✕</button>
+      <div class="pm-av" id="pm-av">S</div>
+      <input id="pm-photo-input" type="file" accept="image/*" style="display:none">
+      <div class="pm-photo-actions">
+        <button class="pm-photo-btn" id="btn-pm-photo" type="button">Change Photo</button>
+        <button class="pm-photo-btn remove" id="btn-pm-photo-remove" type="button">Remove</button>
+      </div>
+      <div class="pm-name" id="pm-name">Student Name</div>
+      <div class="pm-roll" id="pm-roll">KTE22CS001</div>
+      <div class="pm-dept-tag" id="pm-dept-tag">💻 CSE</div>
+    </div>
+    <div class="pm-body">
+      <div class="pm-row"><span class="pm-icon">📧</span><div><div class="pm-label">EMAIL</div><div class="pm-val" id="pm-email">—</div></div></div>
+      <div class="pm-row"><span class="pm-icon">📚</span><div><div class="pm-label">SEMESTER</div><div class="pm-val" id="pm-sem">—</div></div></div>
+      <div class="pm-row"><span class="pm-icon">🎓</span><div><div class="pm-label">DEPARTMENT</div><div class="pm-val" id="pm-dept">—</div></div></div>
+      <div class="pm-stats">
+        <div class="pm-stat"><div class="pm-stat-val" id="pm-msgs">0</div><div class="pm-stat-label">MESSAGES</div></div>
+        <div class="pm-stat"><div class="pm-stat-val" id="pm-queries">0</div><div class="pm-stat-label">QUERIES</div></div>
+        <div class="pm-stat"><div class="pm-stat-val" id="pm-since">—</div><div class="pm-stat-label">SESSION</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-ov" id="modal-ov">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modal-title">Edit Entry</h3><button class="mclose" id="btn-modal-close">✕</button></div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><div class="tdot" id="tdot"></div><span id="tmsg">Done!</span></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+// ── LOADER ──
+setTimeout(async () => {
+  await bootstrapData();
+  const loader = document.getElementById('loader');
+  loader.classList.add('hide');
+  setTimeout(() => { loader.style.display = 'none'; showScreen('screen-login'); }, 500);
+}, 2000);
+
+// ── DEPT COLORS ──
+const DC = {
+  CSE:{bg:'rgba(99,102,241,0.1)',color:'#818cf8',border:'rgba(99,102,241,0.2)',icon:'💻'},
+  IT:{bg:'rgba(59,130,246,0.1)',color:'#60a5fa',border:'rgba(59,130,246,0.2)',icon:'🌐'},
+  ECE:{bg:'rgba(34,197,94,0.1)',color:'#4ade80',border:'rgba(34,197,94,0.2)',icon:'📡'},
+  EEE:{bg:'rgba(245,158,11,0.1)',color:'#fbbf24',border:'rgba(245,158,11,0.2)',icon:'⚡'},
+  ME:{bg:'rgba(249,115,22,0.1)',color:'#fb923c',border:'rgba(249,115,22,0.2)',icon:'⚙️'},
+  CE:{bg:'rgba(168,85,247,0.1)',color:'#c084fc',border:'rgba(168,85,247,0.2)',icon:'🏗️'},
+  AU:{bg:'rgba(239,68,68,0.1)',color:'#f87171',border:'rgba(239,68,68,0.2)',icon:'🚗'},
+  ASH:{bg:'rgba(20,184,166,0.1)',color:'#2dd4bf',border:'rgba(20,184,166,0.2)',icon:'📐'},
+  MBA:{bg:'rgba(236,72,153,0.1)',color:'#f472b6',border:'rgba(236,72,153,0.2)',icon:'📊'},
+  MCA:{bg:'rgba(167,139,250,0.1)',color:'#c4b5fd',border:'rgba(167,139,250,0.2)',icon:'🖥️'},
+};
+const DCF = {bg:'rgba(99,102,241,0.1)',color:'#818cf8',border:'rgba(99,102,241,0.2)',icon:'🎓'};
+const ALL_DEPTS = [
+  {code:'CSE',name:'B.Tech Computer Science & Engineering',short:'UG – CS'},
+  {code:'IT',name:'B.Tech Information Technology',short:'UG – IT'},
+  {code:'ECE',name:'B.Tech Electronics & Communication',short:'UG – ECE'},
+  {code:'EEE',name:'B.Tech Electrical & Electronics',short:'UG – EEE'},
+  {code:'ME',name:'B.Tech Mechanical Engineering',short:'UG – ME'},
+  {code:'CE',name:'B.Tech Civil Engineering',short:'UG – CE'},
+  {code:'AU',name:'B.Tech Automobile Engineering',short:'UG – AU'},
+  {code:'ASH',name:'Applied Science & Humanities',short:'Foundation'},
+  {code:'MBA',name:'Master of Business Administration',short:'PG – MBA'},
+  {code:'MCA',name:'Master of Computer Applications',short:'PG – MCA'},
+];
+
+let DB = {
+  CSE:{
+    timetable:[{id:1,time:"09:00 AM",subject:"Data Structures & Algorithms",type:"lec",room:"CSE Block – Room 101"},{id:2,time:"10:00 AM",subject:"Operating Systems",type:"lec",room:"CSE Block – Room 101"},{id:3,time:"11:00 AM",subject:"Break",type:"break",room:"—"},{id:4,time:"12:00 PM",subject:"Computer Networks",type:"lec",room:"CSE Block – Room 102"},{id:5,time:"02:00 PM",subject:"Programming Lab",type:"lab",room:"CSE Lab – L101"},{id:6,time:"04:00 PM",subject:"DBMS Lab",type:"lab",room:"CSE Lab – L102"}],
+    exams:[{id:1,date:"Apr 10",subject:"Data Structures & Algorithms",room:"Exam Hall A",time:"10:00 AM"},{id:2,date:"Apr 12",subject:"Operating Systems",room:"Exam Hall A",time:"10:00 AM"},{id:3,date:"Apr 14",subject:"Computer Networks",room:"Exam Hall B",time:"10:00 AM"},{id:4,date:"Apr 16",subject:"Database Management Systems",room:"Exam Hall A",time:"10:00 AM"}],
+    syllabus:[{id:1,module:"Module 1",subject:"Data Structures",title:"Arrays, Linked Lists, Stacks, Queues"},{id:2,module:"Module 2",subject:"Data Structures",title:"Trees: BST, AVL, Heaps & Graphs"},{id:3,module:"Module 3",subject:"Operating Systems",title:"Process Management, Scheduling, Memory"},{id:4,module:"Module 4",subject:"Computer Networks",title:"OSI/TCP-IP, Protocols, Routing"},{id:5,module:"Module 5",subject:"DBMS",title:"ER Model, SQL, Normalization, Transactions"}],
+    notes:[{id:1,title:"Data Structures — Complete Notes (KTU S3)",subject:"Data Structures",type:"PDF"},{id:2,title:"OS — Module 1–3 Notes",subject:"Operating Systems",type:"PDF"},{id:3,title:"Computer Networks — Unit Notes",subject:"Computer Networks",type:"PDF"},{id:4,title:"DBMS — SQL & Normalization Guide",subject:"DBMS",type:"PDF"}],
+    contact:[{id:1,name:"KMCT COE – CSE Dept",role:"Department Office",phone:"+91 90485 66888",email:"cse@kmctcoe.ac.in"},{id:2,name:"College Main Office",role:"General Enquiry",phone:"+91 90485 66888",email:"coe@kmct.edu.in"}],
+    announce:[{id:1,title:"First Semester classes commence August 13, 2025",type:"notice",date:"Mar 05, 2026"},{id:2,title:"Induction Programme: August 13–20, 2025",type:"notice",date:"Mar 05, 2026"},{id:3,title:"KTU S5 exam timetable released – check portal",type:"exam",date:"Mar 03, 2026"}]
+  }
+};
+for(const d of ['IT','ECE','EEE','ME','CE','AU','ASH','MBA','MCA']){DB[d]=JSON.parse(JSON.stringify(DB.CSE));}
+
+// ── STATE ──
+let currentUser=null, selectedDept=null, adminActiveDept='CSE';
+let adminCurrentPage='dashboard', editSection=null, editId=null;
+let registeredStudents=[], ddHighlight=-1;
+let signupPhotoData='';
+let msgCount=0, queryCount=0, sessionStart=null;
+let notifications=[
+  {id:1,text:"KTU S5 exam timetable has been released",type:"exam",time:"2 min ago",read:false},
+  {id:2,text:"New announcement: Induction Programme Aug 13–20",type:"notice",time:"1 hr ago",read:false},
+  {id:3,text:"Welcome to KMCT Nexus! Ask me anything 🎓",type:"info",time:"just now",read:false},
+];
+
+function $(id){return document.getElementById(id);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function showErr(m){$('msg-error').textContent=m;$('msg-error').style.display='block';$('msg-success').style.display='none';}
+function showOk(m){$('msg-success').textContent=m;$('msg-success').style.display='block';$('msg-error').style.display='none';}
+function clearMsg(){$('msg-error').style.display='none';$('msg-success').style.display='none';}
+function gv(id){const e=$(id);return e?e.value.trim():'';}
+let toastT;
+function toast(msg,type='ok'){$('tmsg').textContent=msg;$('tdot').style.background=type==='err'?'var(--red)':'var(--green)';$('toast').classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('show'),2800);}
+function applyAvatar(el,photo,fallback,gradient){
+  if(!el)return;
+  el.textContent=fallback||'';
+  el.style.backgroundImage='none';
+  el.style.backgroundSize='';
+  el.style.backgroundPosition='';
+  el.style.backgroundRepeat='';
+  if(photo){
+    el.textContent='';
+    if(gradient)el.style.background=gradient;
+    el.style.backgroundImage=`url(${photo})`;
+    el.style.backgroundSize='cover';
+    el.style.backgroundPosition='center';
+    el.style.backgroundRepeat='no-repeat';
+    return;
+  }
+  if(gradient)el.style.background=gradient;
+}
+function persistCurrentUserPhoto(){
+  if(!currentUser||currentUser.role!=='student')return;
+  const idx=registeredStudents.findIndex(s=>s.roll===currentUser.roll);
+  if(idx>=0)registeredStudents[idx].photo=currentUser.photo||'';
+}
+function refreshStudentAvatarUI(){
+  if(!currentUser||currentUser.role!=='student')return;
+  const dc=DC[currentUser.dept]||DCF;
+  const g=`linear-gradient(135deg,${dc.color},${dc.bg})`;
+  applyAvatar($('chat-user-av'),currentUser.photo,currentUser.name[0].toUpperCase(),g);
+  applyAvatar($('pm-av'),currentUser.photo,currentUser.name[0].toUpperCase(),g);
+}
+const API_BASE = window.location.origin;
+const API_ENABLED = window.location.protocol !== 'file:';
+
+async function apiRequest(path, options={}){
+  if(!API_ENABLED)throw new Error('Open the app via backend server, not file://');
+  const cfg={...options};
+  cfg.headers={'Content-Type':'application/json',...(options.headers||{})};
+  const res=await fetch(`${API_BASE}${path}`,cfg);
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw new Error(data.error||`Request failed: ${res.status}`);
+  return data;
+}
+
+async function bootstrapData(){
+  try{
+    const payload=await apiRequest('/api/departments');
+    if(payload?.data&&typeof payload.data==='object')DB=payload.data;
+  }catch(e){
+    console.warn('Backend bootstrap failed:',e.message);
+    if(!API_ENABLED)console.warn('Run: python server.py and open http://127.0.0.1:5000');
+  }
+}
+
+async function refreshDeptData(dept){
+  if(!dept)return;
+  try{
+    const payload=await apiRequest(`/api/departments/${encodeURIComponent(dept)}/data`);
+    if(payload?.data)DB[dept]=payload.data;
+  }catch(e){
+    console.warn(`Could not refresh ${dept} data:`,e.message);
+  }
+}
+
+// ── AUTH TABS ──
+function switchAuth(mode){['login','signup','admin'].forEach(m=>{$('tab-'+m).classList.toggle('active',m===mode);$('form-'+m).style.display=m===mode?'block':'none';});clearMsg();}
+$('tab-login').addEventListener('click',()=>switchAuth('login'));
+$('tab-signup').addEventListener('click',()=>switchAuth('signup'));
+$('tab-admin').addEventListener('click',()=>switchAuth('admin'));
+$('go-signup').addEventListener('click',()=>switchAuth('signup'));
+$('go-login').addEventListener('click',()=>switchAuth('login'));
+
+function togPwd(inputId,btn){const el=$(inputId);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
+$('tog-lpass').addEventListener('click',function(){togPwd('l-pass',this);});
+$('tog-supass').addEventListener('click',function(){togPwd('su-pass',this);});
+$('tog-supass2').addEventListener('click',function(){togPwd('su-pass2',this);});
+$('tog-apass').addEventListener('click',function(){togPwd('a-pass',this);});
+
+$('su-pass').addEventListener('input',function(){const v=this.value;let s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const l=[{w:'0%',bg:'transparent',t:'Enter a password'},{w:'25%',bg:'var(--red)',t:'Weak'},{w:'50%',bg:'var(--yellow)',t:'Fair'},{w:'75%',bg:'var(--blue)',t:'Good'},{w:'100%',bg:'var(--green)',t:'Strong ✓'}][s];$('pwd-bar').style.width=l.w;$('pwd-bar').style.background=l.bg;$('pwd-hint').textContent=l.t;$('pwd-hint').style.color=l.bg;});
+function resetSignupPhoto(){signupPhotoData='';$('su-photo').value='';applyAvatar($('su-photo-preview'),'','👤','var(--surface)');}
+$('su-photo').addEventListener('change',function(){
+  const f=this.files?.[0];
+  if(!f){resetSignupPhoto();return;}
+  if(!f.type.startsWith('image/')){showErr('Please upload an image file');resetSignupPhoto();return;}
+  if(f.size>2*1024*1024){showErr('Image must be under 2MB');resetSignupPhoto();return;}
+  const r=new FileReader();
+  r.onload=()=>{signupPhotoData=String(r.result||'');applyAvatar($('su-photo-preview'),signupPhotoData,'','var(--surface)');};
+  r.readAsDataURL(f);
+});
+$('su-photo-clear').addEventListener('click',resetSignupPhoto);
+
+// ── DEPT DROPDOWN ──
+function renderDeptOpts(list){const dd=$('dept-dd');if(!list.length){dd.innerHTML='<div class="dept-no-results">No departments found</div>';return;}dd.innerHTML=list.map((d,i)=>`<div class="dept-opt${d.code===selectedDept?' sel':''}" data-code="${d.code}" data-name="${d.name}" data-i="${i}"><span class="do-code">${d.code}</span><span class="do-name">${d.name}</span><span class="do-check">✓</span></div>`).join('');dd.querySelectorAll('.dept-opt').forEach(o=>{o.addEventListener('mousedown',()=>pickDept(o.dataset.code,o.dataset.name));o.addEventListener('mouseover',()=>{ddHighlight=parseInt(o.dataset.i);});});}
+function openDeptDD(){$('dept-dd').classList.add('open');renderDeptOpts(ALL_DEPTS);}
+function closeDeptDD(){$('dept-dd').classList.remove('open');$('dept-search').value='';}
+function pickDept(code,name){selectedDept=code;$('pill-code').textContent=code;$('pill-name').textContent=name;$('dept-pill').classList.add('show');closeDeptDD();}
+$('dept-search').addEventListener('focus',openDeptDD);
+$('dept-search').addEventListener('input',function(){$('dept-dd').classList.add('open');const q=this.value.toLowerCase();renderDeptOpts(ALL_DEPTS.filter(d=>d.code.toLowerCase().includes(q)||d.name.toLowerCase().includes(q)));});
+$('dept-search').addEventListener('keydown',function(e){const dd=$('dept-dd');const opts=dd.querySelectorAll('.dept-opt');if(!dd.classList.contains('open')||!opts.length)return;if(e.key==='ArrowDown'){e.preventDefault();ddHighlight=Math.min(ddHighlight+1,opts.length-1);opts.forEach((o,i)=>o.classList.toggle('hl',i===ddHighlight));opts[ddHighlight]?.scrollIntoView({block:'nearest'});}else if(e.key==='ArrowUp'){e.preventDefault();ddHighlight=Math.max(ddHighlight-1,0);opts.forEach((o,i)=>o.classList.toggle('hl',i===ddHighlight));opts[ddHighlight]?.scrollIntoView({block:'nearest'});}else if(e.key==='Enter'&&ddHighlight>=0){e.preventDefault();const o=opts[ddHighlight];if(o)pickDept(o.dataset.code,o.dataset.name);}else if(e.key==='Escape')closeDeptDD();});
+document.addEventListener('mousedown',function(e){if(!document.querySelector('.dept-search-wrap')?.contains(e.target))closeDeptDD();});
+$('btn-clear-dept').addEventListener('click',function(){selectedDept=null;$('dept-pill').classList.remove('show');$('dept-search').value='';$('dept-search').focus();});
+
+// ── SIGNUP ──
+$('btn-signup').addEventListener('click',function(){
+  const fname=gv('su-fname'),lname=gv('su-lname'),roll=gv('su-roll').toUpperCase(),email=gv('su-email'),sem=$('su-sem').value,pass=$('su-pass').value,pass2=$('su-pass2').value;
+  if(!fname||!lname){showErr('Enter your full name');return;}
+  if(!roll){showErr('Enter your KTU roll number');return;}
+  if(!email){showErr('Enter your college email');return;}
+  if(!selectedDept){showErr('Select your department');return;}
+  if(!sem){showErr('Select your semester');return;}
+  if(pass.length<8){showErr('Password must be at least 8 characters');return;}
+  if(pass!==pass2){showErr('Passwords do not match');return;}
+  if(registeredStudents.find(s=>s.roll===roll)){showErr('Roll number already registered.');return;}
+  registeredStudents.push({name:fname+' '+lname,fname,lname,roll,email,dept:selectedDept,sem,pass,photo:signupPhotoData||''});
+  ['su-fname','su-lname','su-roll','su-email','su-pass','su-pass2'].forEach(id=>$(id).value='');
+  $('su-sem').value='';selectedDept=null;$('dept-pill').classList.remove('show');resetSignupPhoto();
+  showOk('Account created! You can now login.');
+  setTimeout(()=>switchAuth('login'),1800);
+});
+
+// ── LOGIN ──
+$('btn-login').addEventListener('click',async function(){
+  const roll=gv('l-roll').toUpperCase(),pass=$('l-pass').value;
+  if(!roll){showErr('Enter your KTU roll number');return;}
+  if(!pass){showErr('Enter your password');return;}
+  const s=registeredStudents.find(s=>s.roll===roll&&s.pass===pass);
+  if(!s){if(!registeredStudents.find(s=>s.roll===roll)){showErr('Roll number not found. Please sign up first.');return;}showErr('Incorrect password.');return;}
+  currentUser={role:'student',name:s.name,fname:s.fname,dept:s.dept,roll:s.roll,sem:s.sem,email:s.email,photo:s.photo||''};
+  msgCount=0;queryCount=0;sessionStart=new Date();
+  if(!DB[currentUser.dept])DB[currentUser.dept]=JSON.parse(JSON.stringify(DB['CSE']));
+  await refreshDeptData(currentUser.dept);
+  await loadChat();showScreen('screen-chat');
+});
+$('l-roll').addEventListener('keydown',function(e){if(e.key==='Enter')$('btn-login').click();});
+$('l-pass').addEventListener('keydown',function(e){if(e.key==='Enter')$('btn-login').click();});
+
+// ── ADMIN LOGIN ──
+$('btn-admin-login').addEventListener('click',async function(){
+  const email=gv('a-email'),pass=$('a-pass').value,dept=$('a-dept').value;
+  if(email!=='admin@kmctcoe.ac.in'||pass!=='admin123'){showErr('Use admin@kmctcoe.ac.in / admin123');return;}
+  currentUser={role:'admin',email,dept};await loadAdmin();showScreen('screen-admin');
+});
+
+// ── LOGOUT ──
+function doLogout(){currentUser=null;selectedDept=null;['l-roll','l-pass','a-email','a-pass'].forEach(id=>$(id).value='');switchAuth('login');showScreen('screen-login');}
+$('btn-chat-logout').addEventListener('click',doLogout);
+$('btn-topbar-logout').addEventListener('click',doLogout);
+$('btn-admin-logout').addEventListener('click',doLogout);
+$('btn-admin-topbar-logout').addEventListener('click',doLogout);
+
+// ── NOTIFICATIONS ──
+function renderNotifs(){
+  const list=$('np-list');
+  const unread=notifications.filter(n=>!n.read).length;
+  $('notif-badge').textContent=unread;
+  $('notif-badge').classList.toggle('hidden',unread===0);
+  if(!notifications.length){list.innerHTML='<div class="np-empty">🎉 All caught up!</div>';return;}
+  const tc={exam:'var(--red)',notice:'var(--purple)',info:'var(--accent)'};
+  list.innerHTML=notifications.map(n=>`<div class="np-item${n.read?'':' unread'}" data-id="${n.id}"><div class="np-dot" style="background:${tc[n.type]||'var(--muted)'}"></div><div><div class="np-text">${n.text}</div><div class="np-time">${n.time}</div></div></div>`).join('');
+  list.querySelectorAll('.np-item').forEach(el=>el.addEventListener('click',()=>{const n=notifications.find(n=>n.id==el.dataset.id);if(n){n.read=true;renderNotifs();}}));
+}
+$('btn-notif').addEventListener('click',function(e){e.stopPropagation();$('notif-panel').classList.toggle('open');renderNotifs();});
+$('btn-clear-notif').addEventListener('click',function(){notifications.forEach(n=>n.read=true);renderNotifs();$('notif-panel').classList.remove('open');});
+document.addEventListener('click',function(e){if(!document.querySelector('.notif-wrap')?.contains(e.target))$('notif-panel').classList.remove('open');});
+
+// ── PROFILE MODAL ──
+$('btn-open-profile').addEventListener('click',function(e){if(e.target.closest('.logout-btn'))return;openProfile();});
+$('btn-pm-close').addEventListener('click',()=>$('profile-modal-ov').classList.remove('open'));
+$('profile-modal-ov').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open');});
+$('btn-pm-photo').addEventListener('click',()=>$('pm-photo-input').click());
+$('btn-pm-photo-remove').addEventListener('click',function(){
+  if(!currentUser||currentUser.role!=='student')return;
+  currentUser.photo='';
+  persistCurrentUserPhoto();
+  refreshStudentAvatarUI();
+  toast('Profile photo removed');
+});
+$('pm-photo-input').addEventListener('change',function(){
+  const f=this.files?.[0];
+  if(!f)return;
+  if(!f.type.startsWith('image/')){toast('Please upload an image file','err');this.value='';return;}
+  if(f.size>2*1024*1024){toast('Image must be under 2MB','err');this.value='';return;}
+  const r=new FileReader();
+  r.onload=()=>{
+    if(!currentUser||currentUser.role!=='student')return;
+    currentUser.photo=String(r.result||'');
+    persistCurrentUserPhoto();
+    refreshStudentAvatarUI();
+    toast('Profile photo updated');
+    this.value='';
+  };
+  r.readAsDataURL(f);
+});
+function openProfile(){
+  const u=currentUser;if(!u||u.role!=='student')return;
+  const dc=DC[u.dept]||DCF;
+  applyAvatar($('pm-av'),u.photo,u.name[0].toUpperCase(),`linear-gradient(135deg,${dc.color},${dc.bg})`);
+  $('pm-name').textContent=u.name;
+  $('pm-roll').textContent=u.roll;
+  $('pm-email').textContent=u.email||'—';
+  $('pm-sem').textContent=u.sem||'—';
+  $('pm-dept').textContent=u.dept;
+  $('pm-dept-tag').textContent=dc.icon+' '+u.dept;
+  $('pm-dept-tag').style.cssText=`background:${dc.bg};color:${dc.color};border:1px solid ${dc.border};`;
+  $('pm-msgs').textContent=msgCount;
+  $('pm-queries').textContent=queryCount;
+  const mins=sessionStart?Math.floor((new Date()-sessionStart)/60000):0;
+  $('pm-since').textContent=mins<1?'<1m':(mins+'m');
+  $('profile-modal-ov').classList.add('open');
+}
+
+// ── CHAT ──
+async function loadChat(){
+  await refreshDeptData(currentUser?.dept);
+  const u=currentUser,dc=DC[u.dept]||DCF;
+  $('chat-dept-badge').textContent=dc.icon+' '+u.dept;
+  $('chat-dept-badge').style.cssText=`background:${dc.bg};color:${dc.color};border:1px solid ${dc.border};`;
+  $('chat-dept-label').textContent='● '+u.dept+' Department';
+  $('chat-user-name').textContent=u.name;
+  $('chat-user-roll').textContent=u.roll+(u.sem?' · '+u.sem:'');
+  applyAvatar($('chat-user-av'),u.photo,u.name[0].toUpperCase(),`linear-gradient(135deg,${dc.color},${dc.bg})`);
+  $('chat-body').innerHTML='';
+  renderNotifs();
+  renderWelcome();
+}
+
+function renderWelcome(){
+  const u=currentUser,dc=DC[u.dept]||DCF;
+  const hour=new Date().getHours();
+  const greeting=hour<12?'Good morning':(hour<17?'Good afternoon':'Good evening');
+  $('chat-body').innerHTML=`<div class="welcome">
+    <h1>Hi ${u.fname||u.name}! 👋</h1>
+    <p>You're connected to <strong style="color:${dc.color}">${u.dept}</strong> · KMCT COE. Powered by <strong style="color:var(--accent2)">Claude AI</strong> — ask me anything!</p>
+    <div class="sugg-grid">
+      <div class="sugg-card" data-chip="timetable"><div class="sc-icon">📅</div><div class="sc-title">Today's Timetable</div><div class="sc-sub">Your class schedule</div></div>
+      <div class="sugg-card" data-chip="exams"><div class="sc-icon">📝</div><div class="sc-title">Exam Dates</div><div class="sc-sub">Upcoming exams</div></div>
+      <div class="sugg-card" data-chip="syllabus"><div class="sc-icon">📚</div><div class="sc-title">Syllabus</div><div class="sc-sub">Modules & topics</div></div>
+      <div class="sugg-card" data-chip="contact"><div class="sc-icon">📞</div><div class="sc-title">Contact Info</div><div class="sc-sub">Staff contacts</div></div>
+    </div>
+  </div>`;
+  $('chat-body').querySelectorAll('[data-chip]').forEach(el=>el.addEventListener('click',()=>sendChip(el.dataset.chip)));
+}
+
+document.querySelectorAll('.cs-item[data-chip],.chip[data-chip]').forEach(el=>el.addEventListener('click',()=>sendChip(el.dataset.chip)));
+
+function sendChip(type){const msgs={timetable:"What is today's timetable?",exams:"When are my exams?",syllabus:"Show me the syllabus",notes:"I need study notes",contact:"College contact information?",announcements:"Any announcements?"};$('chat-input').value=msgs[type]||type;sendMsg();}
+
+async function sendMsg(){
+  const input=$('chat-input'),msg=input.value.trim();
+  if(!msg)return;
+  document.querySelector('.welcome')?.remove();
+  addBubble('usr',msg);
+  input.value='';input.style.height='auto';
+  msgCount++;queryCount++;
+  showTyping();
+  const btn=$('btn-send');
+  btn.textContent='⟳';btn.classList.add('loading');
+  try {
+    await refreshDeptData(currentUser?.dept);
+    await askClaude(msg);
+  } catch(e) {
+    removeTyping();
+    addBubble('bot','⚠️ AI unavailable — showing local data.<br>'+getLocalReply(msg));
+  }
+  btn.textContent='➤';btn.classList.remove('loading');
+}
+$('btn-send').addEventListener('click',sendMsg);
+$('chat-input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}});
+$('chat-input').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,86)+'px';});
+
+// ── CLAUDE AI ──
+async function askClaude(userMsg) {
+  const dept=currentUser.dept;
+  await refreshDeptData(dept);
+  const data=DB[dept]||DB['CSE'];
+  const context=`You are KMCT Nexus, the AI assistant for KMCT College of Engineering, Kozhikode, Kerala.
+The student's department is: ${dept}.
+Today's date: ${new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})}.
+
+Here is the student's department data:
+TIMETABLE: ${JSON.stringify(data.timetable)}
+EXAMS: ${JSON.stringify(data.exams)}
+SYLLABUS: ${JSON.stringify(data.syllabus)}
+NOTES: ${JSON.stringify(data.notes)}
+CONTACTS: ${JSON.stringify(data.contact)}
+ANNOUNCEMENTS: ${JSON.stringify(data.announce)}
+
+Answer the student's question helpfully and concisely. Use the data above when relevant. Be friendly and conversational. Keep responses clear and well-formatted using simple HTML like <strong> and <br> if needed. Do NOT use markdown.`;
+
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: context,
+      messages: [{role:'user', content: userMsg}]
+    })
+  });
+
+  removeTyping();
+  const result = await response.json();
+  if(result.error) throw new Error(result.error.message);
+  const text = result.content?.[0]?.text || 'Sorry, I could not get a response.';
+  addBubble('bot', text, null, true);
+  msgCount++;
+}
+
+function getLocalReply(msg){
+  const low=msg.toLowerCase(),dept=currentUser.dept,data=DB[dept]||DB['CSE'],dc=DC[dept]||DCF;
+  if(/timetable|schedule|class|today/.test(low))return ttCard(data.timetable,dept);
+  if(/exam|test|when|date/.test(low))return exCard(data.exams,dept);
+  if(/syllabus|module|topic/.test(low))return sylCard(data.syllabus,dept);
+  if(/note|material|study|pdf/.test(low))return notCard(data.notes);
+  if(/contact|phone|email|staff/.test(low))return conCard(data.contact);
+  if(/announce|notice|news|update/.test(low))return annCard(data.announce);
+  return `Try asking about <strong>timetable, exams, syllabus, notes</strong> or <strong>contacts</strong> for ${dept} 😊`;
+}
+
+function ttCard(rows,dept){return`<div class="info-card"><div class="ic-head">📅 ${dept} — ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase()}</div>${rows.map(r=>`<div class="ic-row"><span class="ic-t">${r.time}</span><span class="ic-m">${r.subject}</span><span class="ic-s">${r.room}</span><span class="ibadge ${r.type==='lab'?'lab':'lec'}">${r.type==='lec'?'Lecture':r.type==='lab'?'Lab':'Break'}</span></div>`).join('')}</div>`;}
+function exCard(rows,dept){return`<div class="info-card"><div class="ic-head">📝 ${dept} EXAM SCHEDULE</div>${rows.map(r=>`<div class="ic-row"><span class="ic-t">${r.date}</span><div style="flex:1"><div class="ic-m">${r.subject}</div><div class="ic-s">${r.room} · ${r.time}</div></div><span class="ibadge exam">Exam</span></div>`).join('')}</div>`;}
+function sylCard(rows,dept){return`<div class="info-card"><div class="ic-head">📚 ${dept} SYLLABUS</div>${rows.map(r=>`<div class="ic-row"><span class="ic-t" style="color:var(--purple)">${r.module}</span><div style="flex:1"><div class="ic-m">${r.title}</div><div class="ic-s">${r.subject}</div></div></div>`).join('')}</div>`;}
+function notCard(rows){return`<div class="info-card"><div class="ic-head">📄 STUDY MATERIALS</div>${rows.map(r=>`<div class="ic-row"><span style="font-size:14px">📄</span><div style="flex:1"><div class="ic-m">${r.title}</div><div class="ic-s">${r.subject}</div></div><span class="ibadge lec">${r.type}</span></div>`).join('')}</div>`;}
+function conCard(rows){return`<div class="info-card"><div class="ic-head">📞 CONTACTS</div>${rows.map(r=>`<div class="ic-row"><div style="flex:1"><div class="ic-m">${r.name}</div><div class="ic-s">${r.role} · ${r.email}</div></div></div>`).join('')}</div>`;}
+function annCard(rows){const tc={notice:'var(--purple)',exam:'var(--red)',holiday:'var(--yellow)'};return`<div class="info-card"><div class="ic-head">📢 ANNOUNCEMENTS</div>${rows.map(r=>`<div class="ic-row"><span style="width:6px;height:6px;border-radius:50%;background:${tc[r.type]||'var(--muted)'};flex-shrink:0;display:inline-block;margin-right:4px"></span><div style="flex:1"><div class="ic-m">${r.title}</div><div class="ic-s">${r.date}</div></div></div>`).join('')}</div>`;}
+
+function addBubble(role,html,card='',isAI=false){
+  const body=$('chat-body');
+  const row=document.createElement('div');row.className='msg-row '+role;
+  const av=document.createElement('div');
+  if(role==='bot'){av.className='m-av bot';av.textContent='🤖';}
+  else{av.className='m-av usr';const dc=DC[currentUser.dept]||DCF;applyAvatar(av,currentUser.photo,currentUser.name[0].toUpperCase(),`linear-gradient(135deg,${dc.color},${dc.bg})`);}
+  const bub=document.createElement('div');bub.className='bubble '+role;
+  if(role==='bot'){const l=document.createElement('div');l.className='blabel';l.innerHTML='KMCT NEXUS'+(isAI?' <span class="ai-badge"><span class="ai-dot"></span>AI</span>':'');bub.appendChild(l);}
+  const t=document.createElement('div');t.innerHTML=html;bub.appendChild(t);
+  if(card){const c=document.createElement('div');c.innerHTML=card;bub.appendChild(c);}
+  row.appendChild(av);row.appendChild(bub);body.appendChild(row);body.scrollTop=body.scrollHeight;
+}
+function showTyping(){const b=$('chat-body');const r=document.createElement('div');r.className='msg-row bot';r.id='typing-row';const a=document.createElement('div');a.className='m-av bot';a.textContent='🤖';const bu=document.createElement('div');bu.className='typing-bub';bu.innerHTML='<div class="td"></div><div class="td"></div><div class="td"></div>';r.appendChild(a);r.appendChild(bu);b.appendChild(r);b.scrollTop=b.scrollHeight;}
+function removeTyping(){$('typing-row')?.remove();}
+
+// ── ADMIN ──
+async function loadAdmin(){const u=currentUser;adminActiveDept=(u.dept!=='ALL')?u.dept:'CSE';$('admin-dept-filter').value=adminActiveDept;$('admin-dept-filter').disabled=(u.dept!=='ALL');$('admin-dept-tag').textContent=(u.dept==='ALL')?'🌐 All Departments':(DC[u.dept]||DCF).icon+' '+u.dept;$('admin-uname').textContent='Admin';$('admin-uemail').textContent=u.email;await refreshDeptData(adminActiveDept);updateCounts();adminPage('dashboard');}
+$('admin-dept-filter').addEventListener('change',async function(){adminActiveDept=this.value;await refreshDeptData(adminActiveDept);updateCounts();adminPage(adminCurrentPage);});
+$('btn-add-new').addEventListener('click',()=>adminPage(adminCurrentPage==='dashboard'?'timetable':adminCurrentPage));
+document.querySelectorAll('.as-item[data-page]').forEach(el=>el.addEventListener('click',()=>adminPage(el.dataset.page)));
+function updateCounts(){const d=DB[adminActiveDept]||{timetable:[],exams:[],syllabus:[],notes:[],contact:[],announce:[]};['tt','ex','sy','no','co','an'].forEach((k,i)=>$('an-'+k).textContent=d[['timetable','exams','syllabus','notes','contact','announce'][i]].length);}
+
+function adminPage(page){adminCurrentPage=page;document.querySelectorAll('.as-item[data-page]').forEach(el=>el.classList.toggle('active',el.dataset.page===page));const titles={dashboard:'Dashboard',timetable:'Timetable',exams:'Exam Schedule',syllabus:'Syllabus',notes:'Subject Notes',contact:'Contact Directory',announce:'Announcements'};$('admin-page-title').textContent=titles[page]||page;$('admin-page-sub').textContent='Managing: '+adminActiveDept+' Department';const el=$('admin-content');if(page==='dashboard'){el.innerHTML=renderDash();el.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>adminPage(b.dataset.goto)));return;}el.innerHTML=renderTable(page);el.querySelectorAll('.ra.e').forEach(b=>b.addEventListener('click',()=>openEdit(b.dataset.page,parseInt(b.dataset.id))));el.querySelectorAll('.ra.d').forEach(b=>b.addEventListener('click',()=>adminDel(b.dataset.page,parseInt(b.dataset.id))));el.querySelector('#btn-inline-save')?.addEventListener('click',()=>adminSave(page));el.querySelector('#btn-inline-clear')?.addEventListener('click',()=>adminPage(page));}
+
+function renderDash(){const d=DB[adminActiveDept]||{timetable:[],exams:[],syllabus:[],notes:[],contact:[],announce:[]};const dc=DC[adminActiveDept]||DCF;return`<div style="display:flex;align-items:center;gap:9px;margin-bottom:16px;padding:11px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;"><span style="font-size:18px">${dc.icon}</span><div><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;">${adminActiveDept} Department</div><div style="font-size:.65rem;color:var(--text2);font-family:'DM Mono',monospace;">KMCT College of Engineering · Kozhikode</div></div></div><div class="stats-row"><div class="stat s1"><div class="slabel">TIMETABLE</div><div class="sval">${d.timetable.length}</div><div class="ssub">entries</div></div><div class="stat s2"><div class="slabel">EXAMS</div><div class="sval">${d.exams.length}</div><div class="ssub">scheduled</div></div><div class="stat s3"><div class="slabel">SYLLABUS</div><div class="sval">${d.syllabus.length}</div><div class="ssub">modules</div></div><div class="stat s4"><div class="slabel">NOTICES</div><div class="sval">${d.announce.length}</div><div class="ssub">active</div></div></div><div class="panels-grid"><div class="ap"><div class="ap-head"><div class="ap-title">📅 Timetable</div><button class="fbtn save" data-goto="timetable">Manage</button></div><div class="ap-body">${d.timetable.map(r=>`<div class="dr"><span class="dr-t">${r.time}</span><div class="dr-m">${r.subject}</div><span class="abadge ${r.type==='lab'?'lab':'lec'}">${r.type==='lab'?'Lab':'Lec'}</span></div>`).join('')}</div></div><div class="ap"><div class="ap-head"><div class="ap-title">📝 Exams</div><button class="fbtn save" data-goto="exams">Manage</button></div><div class="ap-body">${d.exams.map(r=>`<div class="dr"><span class="dr-t">${r.date}</span><div><div class="dr-m">${r.subject}</div><div class="dr-s">${r.room}</div></div></div>`).join('')}</div></div><div class="ap"><div class="ap-head"><div class="ap-title">📢 Notices</div><button class="fbtn save" data-goto="announce">Manage</button></div><div class="ap-body">${d.announce.map(r=>`<div class="dr"><div class="dr-m">${r.title}</div><div class="dr-s">${r.date}</div></div>`).join('')}</div></div><div class="ap"><div class="ap-head"><div class="ap-title">📞 Contacts</div><button class="fbtn save" data-goto="contact">Manage</button></div><div class="ap-body">${d.contact.map(r=>`<div class="dr"><div><div class="dr-m">${r.name}</div><div class="dr-s">${r.role}</div></div></div>`).join('')}</div></div></div>`;}
+
+function renderTable(page){const d=DB[adminActiveDept][page]||[];const icons={timetable:'📅',exams:'📝',syllabus:'📚',notes:'📄',contact:'📞',announce:'📢'};const labels={timetable:'Class Entries',exams:'Exam Entries',syllabus:'Modules',notes:'Notes',contact:'Contacts',announce:'Notices'};return`<div class="ap full"><div class="ap-head"><div class="ap-title">${icons[page]} ${adminActiveDept} – ${labels[page]} (${d.length})</div></div><div class="ap-body" style="max-height:none;">${!d.length?'<div style="text-align:center;padding:26px;color:var(--muted);font-size:.78rem;">No entries yet.</div>':d.map(r=>renderRow(r,page)).join('')}</div><div class="ap-head" style="border-top:1px solid var(--border);border-bottom:none;"><div class="ap-title" style="font-size:.7rem;color:var(--text2);">Add New Entry</div></div>${renderForm(page)}</div>`;}
+function renderRow(r,page){let h='';if(page==='timetable')h=`<span class="dr-t">${r.time}</span><div style="flex:1"><div class="dr-m">${r.subject}</div><div class="dr-s">${r.room}</div></div><span class="abadge ${r.type==='lab'?'lab':'lec'}">${r.type==='lec'?'Lec':r.type==='lab'?'Lab':'—'}</span>`;else if(page==='exams')h=`<span class="dr-t">${r.date}</span><div style="flex:1"><div class="dr-m">${r.subject}</div><div class="dr-s">${r.room}</div></div><span class="abadge exam">Exam</span>`;else if(page==='syllabus')h=`<span class="dr-t" style="color:var(--purple)">${r.module}</span><div style="flex:1"><div class="dr-m">${r.title}</div><div class="dr-s">${r.subject}</div></div>`;else if(page==='notes')h=`<span>📄</span><div style="flex:1"><div class="dr-m">${r.title}</div><div class="dr-s">${r.subject}</div></div><span class="abadge lec">${r.type}</span>`;else if(page==='contact')h=`<div style="flex:1"><div class="dr-m">${r.name}</div><div class="dr-s">${r.role} · ${r.email}</div></div>`;else if(page==='announce')h=`<div style="flex:1"><div class="dr-m">${r.title}</div><div class="dr-s">${r.date}</div></div>`;return`<div class="dr">${h}<div class="row-acts"><button class="ra e" data-page="${page}" data-id="${r.id}">✏</button><button class="ra d" data-page="${page}" data-id="${r.id}">🗑</button></div></div>`;}
+function renderForm(page){const f={timetable:`<div class="form-grid-2"><div class="fg"><label class="flabel">TIME</label><input class="finput" id="f-time" placeholder="09:00 AM"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="f-subject" placeholder="Subject name"></div><div class="fg"><label class="flabel">TYPE</label><select class="fselect" id="f-type"><option value="lec">Lecture</option><option value="lab">Lab</option><option value="break">Break</option></select></div><div class="fg"><label class="flabel">ROOM</label><input class="finput" id="f-room" placeholder="Room 101"></div></div>`,exams:`<div class="form-grid-2"><div class="fg"><label class="flabel">DATE</label><input class="finput" id="f-date" placeholder="Apr 20"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="f-subject" placeholder="Subject name"></div><div class="fg"><label class="flabel">ROOM</label><input class="finput" id="f-room" placeholder="Exam Hall A"></div><div class="fg"><label class="flabel">TIME</label><input class="finput" id="f-time" value="10:00 AM"></div></div>`,syllabus:`<div class="form-grid-2"><div class="fg"><label class="flabel">MODULE</label><input class="finput" id="f-module" placeholder="Module 5"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="f-subject" placeholder="Subject name"></div><div class="fg span2"><label class="flabel">TITLE</label><input class="finput" id="f-title" placeholder="Topic title"></div></div>`,notes:`<div class="form-grid-2"><div class="fg span2"><label class="flabel">TITLE</label><input class="finput" id="f-title" placeholder="e.g. OS Unit 1 Notes"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="f-subject" placeholder="Subject name"></div><div class="fg"><label class="flabel">TYPE</label><select class="fselect" id="f-type"><option value="PDF">PDF</option><option value="DOC">DOC</option><option value="Link">Link</option></select></div></div>`,contact:`<div class="form-grid-2"><div class="fg"><label class="flabel">NAME</label><input class="finput" id="f-name" placeholder="Prof. Name"></div><div class="fg"><label class="flabel">ROLE</label><input class="finput" id="f-role" placeholder="HOD / Coordinator"></div><div class="fg"><label class="flabel">PHONE</label><input class="finput" id="f-phone" placeholder="+91-9876540000"></div><div class="fg"><label class="flabel">EMAIL</label><input class="finput" id="f-email" placeholder="staff@kmctcoe.ac.in"></div></div>`,announce:`<div class="form-grid-2"><div class="fg span2"><label class="flabel">ANNOUNCEMENT</label><input class="finput" id="f-title" placeholder="e.g. Holiday declared on April 14"></div><div class="fg"><label class="flabel">TYPE</label><select class="fselect" id="f-type"><option value="notice">Notice</option><option value="exam">Exam</option><option value="holiday">Holiday</option></select></div><div class="fg"><label class="flabel">DATE</label><input class="finput" id="f-adate" value="${new Date().toLocaleDateString('en-US',{month:'short',day:'2-digit',year:'numeric'})}"></div></div>`};return(f[page]||'')+`<div class="form-footer"><button class="fbtn cancel" id="btn-inline-clear">Clear</button><button class="fbtn save" id="btn-inline-save">＋ Add Entry</button></div>`;}
+async function adminSave(page){let entry={};if(page==='timetable'){if(!gv('f-time')||!gv('f-subject')){toast('Fill Time & Subject','err');return;}entry={time:gv('f-time'),subject:gv('f-subject'),type:gv('f-type'),room:gv('f-room')||'—'};}else if(page==='exams'){if(!gv('f-date')||!gv('f-subject')){toast('Fill Date & Subject','err');return;}entry={date:gv('f-date'),subject:gv('f-subject'),room:gv('f-room')||'—',time:gv('f-time')||'10:00 AM'};}else if(page==='syllabus'){if(!gv('f-module')||!gv('f-title')){toast('Fill Module & Title','err');return;}entry={module:gv('f-module'),subject:gv('f-subject')||'General',title:gv('f-title')};}else if(page==='notes'){if(!gv('f-title')){toast('Fill Title','err');return;}entry={title:gv('f-title'),subject:gv('f-subject')||'General',type:gv('f-type')||'PDF'};}else if(page==='contact'){if(!gv('f-name')){toast('Fill Name','err');return;}entry={name:gv('f-name'),role:gv('f-role')||'Staff',phone:gv('f-phone')||'—',email:gv('f-email')||'—'};}else if(page==='announce'){if(!gv('f-title')){toast('Fill text','err');return;}entry={title:gv('f-title'),type:gv('f-type')||'notice',date:gv('f-adate')||'Today'};}try{await apiRequest(`/api/departments/${encodeURIComponent(adminActiveDept)}/${page}`,{method:'POST',body:JSON.stringify(entry)});await refreshDeptData(adminActiveDept);updateCounts();adminPage(page);toast('Entry added ✓');}catch(e){toast(e.message||'Save failed','err');}}
+async function adminDel(page,id){try{await apiRequest(`/api/departments/${encodeURIComponent(adminActiveDept)}/${page}/${id}`,{method:'DELETE'});await refreshDeptData(adminActiveDept);updateCounts();adminPage(page);toast('Deleted');}catch(e){toast(e.message||'Delete failed','err');}}
+function openEdit(page,id){const item=DB[adminActiveDept][page].find(x=>x.id===id);if(!item)return;editSection=page;editId=id;const titles={timetable:'Edit Class',exams:'Edit Exam',syllabus:'Edit Module',notes:'Edit Notes',contact:'Edit Contact',announce:'Edit Notice'};$('modal-title').textContent=titles[page]||'Edit';let h='';if(page==='timetable')h=`<div class="form-grid-2"><div class="fg"><label class="flabel">TIME</label><input class="finput" id="e-time" value="${item.time}"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="e-subject" value="${item.subject}"></div><div class="fg"><label class="flabel">TYPE</label><select class="fselect" id="e-type"><option value="lec"${item.type==='lec'?' selected':''}>Lecture</option><option value="lab"${item.type==='lab'?' selected':''}>Lab</option><option value="break"${item.type==='break'?' selected':''}>Break</option></select></div><div class="fg"><label class="flabel">ROOM</label><input class="finput" id="e-room" value="${item.room}"></div></div>`;else if(page==='exams')h=`<div class="form-grid-2"><div class="fg"><label class="flabel">DATE</label><input class="finput" id="e-date" value="${item.date}"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="e-subject" value="${item.subject}"></div><div class="fg"><label class="flabel">ROOM</label><input class="finput" id="e-room" value="${item.room}"></div><div class="fg"><label class="flabel">TIME</label><input class="finput" id="e-time" value="${item.time}"></div></div>`;else if(page==='syllabus')h=`<div class="form-grid-2"><div class="fg"><label class="flabel">MODULE</label><input class="finput" id="e-module" value="${item.module}"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="e-subject" value="${item.subject}"></div><div class="fg span2"><label class="flabel">TITLE</label><input class="finput" id="e-title" value="${item.title}"></div></div>`;else if(page==='notes')h=`<div class="form-grid-2"><div class="fg span2"><label class="flabel">TITLE</label><input class="finput" id="e-title" value="${item.title}"></div><div class="fg"><label class="flabel">SUBJECT</label><input class="finput" id="e-subject" value="${item.subject}"></div><div class="fg"><label class="flabel">TYPE</label><select class="fselect" id="e-type"><option value="PDF"${item.type==='PDF'?' selected':''}>PDF</option><option value="DOC"${item.type==='DOC'?' selected':''}>DOC</option></select></div></div>`;else if(page==='contact')h=`<div class="form-grid-2"><div class="fg"><label class="flabel">NAME</label><input class="finput" id="e-name" value="${item.name}"></div><div class="fg"><label class="flabel">ROLE</label><input class="finput" id="e-role" value="${item.role}"></div><div class="fg"><label class="flabel">PHONE</label><input class="finput" id="e-phone" value="${item.phone}"></div><div class="fg"><label class="flabel">EMAIL</label><input class="finput" id="e-email" value="${item.email}"></div></div>`;else if(page==='announce')h=`<div class="form-grid-2"><div class="fg span2"><label class="flabel">ANNOUNCEMENT</label><input class="finput" id="e-title" value="${item.title}"></div><div class="fg"><label class="flabel">TYPE</label><select class="fselect" id="e-type"><option value="notice"${item.type==='notice'?' selected':''}>Notice</option><option value="exam"${item.type==='exam'?' selected':''}>Exam</option><option value="holiday"${item.type==='holiday'?' selected':''}>Holiday</option></select></div><div class="fg"><label class="flabel">DATE</label><input class="finput" id="e-adate" value="${item.date}"></div></div>`;$('modal-body').innerHTML=h+`<div class="form-footer"><button class="fbtn cancel" id="btn-modal-cancel">Cancel</button><button class="fbtn save" id="btn-modal-save">Save Changes</button></div>`;$('modal-ov').classList.add('open');$('btn-modal-cancel').addEventListener('click',closeModal);$('btn-modal-save').addEventListener('click',saveEdit);}
+async function saveEdit(){const p=editSection,id=editId,d=DB[adminActiveDept];const i=d[p].findIndex(x=>x.id===id);if(i===-1)return;const item=d[p][i];let payload={...item};if(p==='timetable')payload={...item,time:gv('e-time'),subject:gv('e-subject'),type:gv('e-type'),room:gv('e-room')};else if(p==='exams')payload={...item,date:gv('e-date'),subject:gv('e-subject'),room:gv('e-room'),time:gv('e-time')};else if(p==='syllabus')payload={...item,module:gv('e-module'),subject:gv('e-subject'),title:gv('e-title')};else if(p==='notes')payload={...item,title:gv('e-title'),subject:gv('e-subject'),type:gv('e-type')};else if(p==='contact')payload={...item,name:gv('e-name'),role:gv('e-role'),phone:gv('e-phone'),email:gv('e-email')};else if(p==='announce')payload={...item,title:gv('e-title'),type:gv('e-type'),date:gv('e-adate')};try{await apiRequest(`/api/departments/${encodeURIComponent(adminActiveDept)}/${p}/${id}`,{method:'PUT',body:JSON.stringify(payload)});await refreshDeptData(adminActiveDept);closeModal();adminPage(p);toast('Saved ✓');}catch(e){toast(e.message||'Update failed','err');}}
+function closeModal(){$('modal-ov').classList.remove('open');}
+$('btn-modal-close').addEventListener('click',closeModal);
+$('modal-ov').addEventListener('click',function(e){if(e.target===this)closeModal();});
+});
+</script>
+</body>
+</html>
