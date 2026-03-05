@@ -1,0 +1,1702 @@
+{
+  "CSE": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "IT": {
+    "timetable": [
+      {
+        "id": 1,
+        "room": "CSE Block - Room101",
+        "subject": "Data Structures & Algorithms",
+        "time": "09:00 AM",
+        "type": "lec"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "subject": "DBMS",
+        "title": "DBMS - SQL & Normalization Guide",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "ECE": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "EEE": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "ME": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "CE": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "AU": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "ASH": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "MBA": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  },
+  "MCA": {
+    "timetable": [
+      {
+        "id": 1,
+        "time": "09:00 AM",
+        "subject": "Data Structures & Algorithms",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 2,
+        "time": "10:00 AM",
+        "subject": "Operating Systems",
+        "type": "lec",
+        "room": "CSE Block - Room 101"
+      },
+      {
+        "id": 3,
+        "time": "11:00 AM",
+        "subject": "Break",
+        "type": "break",
+        "room": "-"
+      },
+      {
+        "id": 4,
+        "time": "12:00 PM",
+        "subject": "Computer Networks",
+        "type": "lec",
+        "room": "CSE Block - Room 102"
+      },
+      {
+        "id": 5,
+        "time": "02:00 PM",
+        "subject": "Programming Lab",
+        "type": "lab",
+        "room": "CSE Lab - L101"
+      },
+      {
+        "id": 6,
+        "time": "04:00 PM",
+        "subject": "DBMS Lab",
+        "type": "lab",
+        "room": "CSE Lab - L102"
+      }
+    ],
+    "exams": [
+      {
+        "id": 1,
+        "date": "Apr 10",
+        "subject": "Data Structures & Algorithms",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 2,
+        "date": "Apr 12",
+        "subject": "Operating Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 3,
+        "date": "Apr 14",
+        "subject": "Computer Networks",
+        "room": "Exam Hall B",
+        "time": "10:00 AM"
+      },
+      {
+        "id": 4,
+        "date": "Apr 16",
+        "subject": "Database Management Systems",
+        "room": "Exam Hall A",
+        "time": "10:00 AM"
+      }
+    ],
+    "syllabus": [
+      {
+        "id": 1,
+        "module": "Module 1",
+        "subject": "Data Structures",
+        "title": "Arrays, Linked Lists, Stacks, Queues"
+      },
+      {
+        "id": 2,
+        "module": "Module 2",
+        "subject": "Data Structures",
+        "title": "Trees: BST, AVL, Heaps & Graphs"
+      },
+      {
+        "id": 3,
+        "module": "Module 3",
+        "subject": "Operating Systems",
+        "title": "Process Management, Scheduling, Memory"
+      },
+      {
+        "id": 4,
+        "module": "Module 4",
+        "subject": "Computer Networks",
+        "title": "OSI/TCP-IP, Protocols, Routing"
+      },
+      {
+        "id": 5,
+        "module": "Module 5",
+        "subject": "DBMS",
+        "title": "ER Model, SQL, Normalization, Transactions"
+      }
+    ],
+    "notes": [
+      {
+        "id": 1,
+        "title": "Data Structures - Complete Notes (KTU S3)",
+        "subject": "Data Structures",
+        "type": "PDF"
+      },
+      {
+        "id": 2,
+        "title": "OS - Module 1-3 Notes",
+        "subject": "Operating Systems",
+        "type": "PDF"
+      },
+      {
+        "id": 3,
+        "title": "Computer Networks - Unit Notes",
+        "subject": "Computer Networks",
+        "type": "PDF"
+      },
+      {
+        "id": 4,
+        "title": "DBMS - SQL & Normalization Guide",
+        "subject": "DBMS",
+        "type": "PDF"
+      }
+    ],
+    "contact": [
+      {
+        "id": 1,
+        "name": "KMCT COE - CSE Dept",
+        "role": "Department Office",
+        "phone": "+91 90485 66888",
+        "email": "cse@kmctcoe.ac.in"
+      },
+      {
+        "id": 2,
+        "name": "College Main Office",
+        "role": "General Enquiry",
+        "phone": "+91 90485 66888",
+        "email": "coe@kmct.edu.in"
+      }
+    ],
+    "announce": [
+      {
+        "id": 1,
+        "title": "First Semester classes commence August 13, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 2,
+        "title": "Induction Programme: August 13-20, 2025",
+        "type": "notice",
+        "date": "Mar 05, 2026"
+      },
+      {
+        "id": 3,
+        "title": "KTU S5 exam timetable released - check portal",
+        "type": "exam",
+        "date": "Mar 03, 2026"
+      }
+    ]
+  }
+}
